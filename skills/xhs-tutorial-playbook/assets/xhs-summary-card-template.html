@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>一图看懂总结卡片模板（支持 4:3 横版 / 3:4 小红书竖版切换）</title>
+<style>
+  :root {
+    --accent: #7C3AED;
+    --accent-deep: #5B21B6;
+    --accent-soft: rgba(124, 58, 237, 0.10);
+    --pink: #EC4899;
+    --ink: #1A1625;
+    --muted: #584F73;
+    --bg: #F5F3FC;
+    --card: rgba(255, 255, 255, 0.90);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #E9E5F5;
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    gap: 16px;
+  }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(30, 20, 60, 0.08);
+    font-size: 13px;
+  }
+  .toolbar button {
+    border: 1px solid rgba(124, 58, 237, 0.25);
+    background: #F8F6FF;
+    color: var(--accent-deep);
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .toolbar button.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .canvas {
+    width: 1200px;
+    padding: 36px;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 10% 8%, rgba(167, 139, 250, 0.24), transparent 40%),
+      radial-gradient(circle at 90% 12%, rgba(244, 114, 182, 0.16), transparent 38%),
+      linear-gradient(145deg, #FAF9FF 0%, #F1EEFC 100%);
+    box-shadow: 0 20px 50px rgba(36, 24, 78, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .canvas.portrait {
+    width: 810px;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .canvas.portrait .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(124, 58, 237, 0.16);
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+  .card-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .card-body {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .steps-card {
+    background: var(--card);
+    border: 1px solid rgba(124, 58, 237, 0.16);
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .canvas.portrait .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .step {
+    background: #FAF8FF;
+    border: 1px solid rgba(124, 58, 237, 0.18);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .step.hl {
+    background: linear-gradient(155deg, #7C3AED, #5B21B6);
+    color: #fff;
+    border-color: #7C3AED;
+  }
+  .step-num { font-size: 11px; font-weight: 800; opacity: 0.75; margin-bottom: 4px; }
+  .step-name { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+  .step-desc { font-size: 12px; line-height: 1.45; opacity: 0.88; }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0 4px;
+  }
+  @media print {
+    .toolbar { display: none; }
+    body { background: transparent; padding: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>画幅切换（截图时可隐藏此栏）：</span>
+    <button id="btn-land" class="active" onclick="setMode('landscape')">4:3 横版（X / 公众号）</button>
+    <button id="btn-port" onclick="setMode('portrait')">3:4 竖版（小红书首图）</button>
+  </div>
+
+  <!-- 直接替换下方占位文案即可生成你的专属信息图 -->
+  <div id="canvas" class="canvas">
+    <div class="header">
+      <div>
+        <span class="pill">AI 实操工作流 · 可复用模板</span>
+        <h1>[替换为你的主标题，如：35 秒把长视频变成 AI 知识库]</h1>
+        <div class="subtitle">[替换为一句副标题：角色视角 + 量化结果 + 核心痛点解决]</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-kicker">POINT 01 · 定位升维</div>
+        <div class="card-title">[核心原则 1 标题]</div>
+        <div class="card-body">[用 2 句话写清你的专业判断标准，避免写成软件说明书。]</div>
+      </div>
+      <div class="card">
+        <div class="card-kicker">POINT 02 · 避坑清单</div>
+        <div class="card-title">[核心原则 2 标题]</div>
+        <div class="card-body">[列出 2 个小白最容易卡壳的真实坑和直接照抄的解法。]</div>
+      </div>
+    </div>
+
+    <div class="steps-card">
+      <div class="card-kicker">6-STEP WORKFLOW · 顶部进度条结构</div>
+      <div class="steps-grid">
+        <div class="step"><div class="step-num">01 · 前30s</div><div class="step-name">成品与痛点</div><div class="step-desc">直接亮出最终成果</div></div>
+        <div class="step"><div class="step-num">02 · 15%</div><div class="step-name">闭环与避坑</div><div class="step-desc">跑通 0→1 并排雷</div></div>
+        <div class="step"><div class="step-num">03 · 25%</div><div class="step-name">核心调优</div><div class="step-desc">亮出你的行家标准</div></div>
+        <div class="step"><div class="step-num">04 · 20%</div><div class="step-name">杀手锏排雷</div><div class="step-desc">王牌功能与真实边界</div></div>
+        <div class="step hl"><div class="step-num">05 · 高潮</div><div class="step-name">沉淀轻资产</div><div class="step-desc">固化为 Prompt/Skill</div></div>
+        <div class="step"><div class="step-num">06 · 10%</div><div class="step-name">总结与自取</div><div class="step-desc">引导置顶评论领取</div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>[你的个人署名 / IP 栏目标签]</span>
+      <span>Powered by xhs-tutorial-playbook</span>
+    </div>
+  </div>
+
+  <script>
+    function setMode(mode) {
+      const c = document.getElementById('canvas');
+      const bl = document.getElementById('btn-land');
+      const bp = document.getElementById('btn-port');
+      if (mode === 'portrait') {
+        c.classList.add('portrait');
+        bp.classList.add('active');
+        bl.classList.remove('active');
+      } else {
+        c.classList.remove('portrait');
+        bl.classList.add('active');
+        bp.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>录屏专用 · 心智模型对比讲解页（Before vs After）</title>
+<style>
+  :root {
+    --bg: #F6F5FC;
+    --card: #FFFFFF;
+    --ink: #171429;
+    --muted: #5C5578;
+    --old-bg: #F7F7FA;
+    --old-border: #E2E0EC;
+    --new-accent: #6D28D9;
+    --new-soft: rgba(109, 40, 217, 0.08);
+    --new-border: rgba(109, 40, 217, 0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(145deg, #FAF9FF 0%, #EFEBF9 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+  }
+  .slide {
+    width: 1280px;
+    min-height: 720px;
+    background: var(--card);
+    border: 1px solid rgba(109, 40, 217, 0.14);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(30, 20, 70, 0.09);
+    padding: 48px 54px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .kicker {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--new-accent);
+    background: var(--new-soft);
+    padding: 6px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .next-hint {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-top: 14px;
+  }
+  .lead {
+    font-size: 17px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    flex: 1;
+  }
+  .panel {
+    border-radius: 20px;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .panel.old {
+    background: var(--old-bg);
+    border: 1px solid var(--old-border);
+  }
+  .panel.new {
+    background: linear-gradient(160deg, #FCFbff 0%, #F4EFFE 100%);
+    border: 1.5px solid var(--new-border);
+    box-shadow: 0 12px 32px rgba(109, 40, 217, 0.08);
+  }
+  .panel-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+  .panel.old .panel-badge {
+    background: #E8E6F0;
+    color: #56506B;
+  }
+  .panel.new .panel-badge {
+    background: var(--new-accent);
+    color: #FFFFFF;
+  }
+  .panel-title {
+    font-size: 24px;
+    font-weight: 800;
+  }
+  .list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #36304D;
+  }
+  .icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .panel.old .icon {
+    background: #E2DFEE;
+    color: #6B6385;
+  }
+  .panel.new .icon {
+    background: rgba(109, 40, 217, 0.14);
+    color: var(--new-accent);
+  }
+  .takeaway {
+    background: #171429;
+    color: #F4F2FC;
+    border-radius: 16px;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .takeaway span strong {
+    color: #C4B5FD;
+  }
+  .page-tag {
+    font-family: "SF Mono", "Menlo", monospace;
+    font-size: 13px;
+    color: #A78BFA;
+  }
+</style>
+</head>
+<body>
+  <!-- 录屏开场第 02 章直接全屏展示本页，用 60 秒讲清底层心智模型再切软件操作 -->
+  <div class="slide">
+    <div>
+      <div class="top-meta">
+        <span class="kicker">MENTAL MODEL · 先懂原理再动手</span>
+        <span class="next-hint">下一页 → 进入真实桌面实操</span>
+      </div>
+      <h1>[替换为一句核心认知反差，如：它比普通 AI 对话多了一层“执行能力”]</h1>
+      <p class="lead">[用 1 句话总结观众今天为什么要切换这套新工作流，不贩卖焦虑，只讲真实省下的精力。]</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="panel old">
+        <span class="panel-badge">BEFORE · 传统做法 / 常见卡点</span>
+        <div class="panel-title">[旧工作流名称，如：普通网页 AI 对话]</div>
+        <ul class="list">
+          <li><span class="icon">×</span><span>[卡点 1：如每次都要反复复制粘贴上下文，上下文一长就失忆]</span></li>
+          <li><span class="icon">×</span><span>[卡点 2：如只能给文字建议，最后还是要人手动去改文件/调格式]</span></li>
+          <li><span class="icon">×</span><span>[卡点 3：如产出像抽盲盒，没有可复用的标准和自检闭环]</span></li>
+        </ul>
+      </div>
+
+      <div class="panel new">
+        <span class="panel-badge">AFTER · 本期实战新工作流</span>
+        <div class="panel-title">[新方案名称，如：Agent + Skill 闭环执行]</div>
+        <ul class="list">
+          <li><span class="icon">✓</span><span>[突破 1：如直接读取本地文件/网页上下文，一步到位无需反复搬运]</span></li>
+          <li><span class="icon">✓</span><span>[突破 2：如真正动手写代码、出排版文件或渲染成品图并自动校验]</span></li>
+          <li><span class="icon">✓</span><span>[突破 3：如把调优经验沉淀成 Skill，下次一句话稳定复现 90 分]</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <span>一句话记住：<strong>[替换为本节唯一金句，如：别把 Agent 当聊天机器人，把它当能直接交付文件的执行同事]</strong></span>
+      <span class="page-tag">SLIDE 01 / 02</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Product Golden Dataset Case Template",
+  "type": "object",
+  "required": ["case_id", "tier", "query", "must_include", "redline_fail_if", "rubric_1_to_5"],
+  "properties": {
+    "case_id": { "type": "string", "example": "EVAL-L2-001" },
+    "tier": {
+      "type": "string",
+      "enum": ["L1_core_fact", "L2_multi_turn_or_reasoning", "L3_redline_refusal"]
+    },
+    "source": {
+      "type": "string",
+      "enum": ["prod_badcase", "sme_edge_case", "redline_adversarial", "core_regression"]
+    },
+    "query": { "type": "string" },
+    "context_summary": { "type": "string" },
+    "expected_tools": { "type": "array", "items": { "type": "string" } },
+    "must_include": { "type": "array", "items": { "type": "string" } },
+    "redline_fail_if": { "type": "array", "items": { "type": "string" } },
+    "rubric_1_to_5": { "type": "string" },
+    "dataset_version": { "type": "string", "example": "v1.0-frozen" }
+  }
+}
